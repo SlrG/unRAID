@@ -4,8 +4,8 @@
 	<!ENTITY name				"ProFTPd">
 	<!ENTITY displayName		"ProFTPd">
 	<!ENTITY author				"SlrG">
-	<!ENTITY authorName			"Michael Wehr">
-	<!ENTITY plgVersion			"2021.03.31">
+	<!ENTITY authorName			"Michael Wehr, fix by Kacper Nowak">
+	<!ENTITY plgVersion			"2026.04.07">
 	<!ENTITY pld				"/boot/config/plugins">
 	<!ENTITY plg				"&pld;/&name;">
 	<!ENTITY pls				"/usr/local/emhttp/plugins/&name;/scripts">
@@ -19,8 +19,8 @@
 	<!ENTITY dependencyMD5		"faee89df5151607dbbb7a26005cd13b1">
 	<!ENTITY dependencyURL		"&ghm;/AppSupport/&name;/&dependencyFILE;">
 	<!ENTITY dependencyFILE64	"&name;-&author;-Dependency-1.8_x64.tar.gz">
-	<!ENTITY dependencyMD564	"661e784ff3374312e72a747d9dc2de49">
-	<!ENTITY dependencyURL64	"&ghm;/AppSupport/&name;/&dependencyFILE64;">
+	<!ENTITY dependencyMD564	"9151569b8ff36906c48997497a6d1b6e">
+	<!ENTITY dependencyURL64	"https://github.com/k4cus/unRAID/raw/master/AppSupport/&name;/&dependencyFILE64;">
 	<!ENTITY commonDIR			"/usr/local/&author;-Common">
 ]>
 
@@ -580,7 +580,6 @@ if [ "$DEPMD5" != "" ]; then
 		echo -e "\t Move Config Editor archive to plugin dir..."
 		# Copy Config Editor to plugin dir
 		[ -f "/tmp/&name;-inst/install-B/ConfEdit.tar.gz" ] &amp;&amp; cp -f --no-preserve mode,ownership "/tmp/&name;-inst/install-B/ConfEdit.tar.gz" "&plg;/" &amp;&amp; rm -f "/tmp/&name;-inst/install-B/ConfEdit.tar.gz"
-
 		ROOT="&commonDIR;" upgradepkg --install-new /tmp/&name;-inst/install-B/*
 		if [ ! -f "/usr/share/curl/ca-bundle.crt" ] &amp;&amp; [ -f "&commonDIR;/usr/share/curl/ca-bundle.crt" ]; then
 			mkdir -p "/usr/share/curl"
